@@ -175,9 +175,12 @@ export default function Footer() {
                 <MapPin size={18} style={{ color: '#38BDF8', flexShrink: 0, marginTop: '2px' }} />
                 <span style={{ color: '#CBD5E1' }}>181 Fremont St,<br />San Francisco, CA 94105</span>
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Phone size={18} style={{ color: '#38BDF8', flexShrink: 0 }} />
-                <span style={{ color: '#CBD5E1' }}>+1 (800) 555-0199</span>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <Phone size={18} style={{ color: '#38BDF8', flexShrink: 0, marginTop: '3px' }} />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <a href="tel:+912241504352" style={{ color: '#CBD5E1', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#FFFFFF'} onMouseLeave={(e) => e.currentTarget.style.color = '#CBD5E1'}>+91-2241504352</a>
+                  <a href="tel:+912241504354" style={{ color: '#CBD5E1', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#FFFFFF'} onMouseLeave={(e) => e.currentTarget.style.color = '#CBD5E1'}>+91-2241504354</a>
+                </div>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <Mail size={18} style={{ color: '#38BDF8', flexShrink: 0 }} />

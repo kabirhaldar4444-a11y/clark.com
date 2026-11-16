@@ -103,7 +103,7 @@ const OFFICES = [
     badge: "Global Headquarters",
     address: "181 Fremont St",
     zip: "San Francisco, CA 94105",
-    phone: "+1 (800) 555-0199"
+    phone: "+91-2241504352, +91-2241504354"
   },
   {
     city: "Mid-Atlantic Office",
@@ -533,12 +533,24 @@ export default function Contact() {
                       {office.address}<br />{office.zip}
                     </p>
                     {(office.phone || office.email) && (
-                      <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                      <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         {office.phone && (
-                          <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <Phone size={13} color="var(--primary)" />
-                            {office.phone}
-                          </span>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+                            <Phone size={13} color="var(--primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                              {(Array.isArray(office.phone) ? office.phone : office.phone.split(', ')).map((ph, idx) => (
+                                <a
+                                  key={idx}
+                                  href={`tel:${ph.replace(/[^+\d]/g, '')}`}
+                                  style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none', transition: 'color 0.2s' }}
+                                  onMouseEnter={(e) => e.currentTarget.style.color = '#38BDF8'}
+                                  onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-primary)'}
+                                >
+                                  {ph}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
                         )}
                         {office.email && (
                           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
