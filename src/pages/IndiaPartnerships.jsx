@@ -13,7 +13,7 @@ import Button from '../components/UI/Button';
 import Modal from '../components/UI/Modal';
 import ProjectDetailView from '../components/UI/ProjectDetailView';
 import PdfViewer from '../components/UI/PdfViewer';
-import ClarkMoUPdf from '../assets/CLARK CONSTRUCTION.pdf';
+import ClarkMoUPdf from '../assets/Clark agreement.pdf';
 import BuildingWhatMattersHero from '../assets/Market hero image.png';
 import CommercialComplexImg from "../assets/Commercial_complex_construction_…_202608251128.jpeg";
 
@@ -564,16 +564,16 @@ export default function IndiaPartnerships() {
             <span className="subtitle-amber">Document Center</span>
             <h2 style={{ fontSize: '2.5rem', marginBottom: '16px' }}>MoU: MoHUA & Clark Construction</h2>
             <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto' }}>
-              View and download the official Memorandum of Understanding detailing the capability building and urban development collaboration programs.
+              View the official Memorandum of Understanding detailing the capability building and urban development collaboration programs.
             </p>
           </div>
 
           <PdfViewer
             fileUrl={ClarkMoUPdf}
-            fileName="CLARK CONSTRUCTION.pdf"
-            fileSize="198 KB"
-            title="MoHUA & Clark Construction MoU Document"
-            subtitle="Official Partnership Memorandum • Government of India Collaboration"
+            fileName="Clark agreement.pdf"
+            fileSize="637 KB"
+            title="MoHUA & Clark Construction Agreement Document"
+            subtitle="Official Partnership Agreement • Government of India Collaboration"
           />
         </div>
       </section>
