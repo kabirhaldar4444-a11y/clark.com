@@ -37,17 +37,6 @@ export default function EmploymentVerification() {
               Clark Construction Group uses The Work Number to provide employment and income verification for employees.
             </p>
 
-            <p style={{ margin: 0, marginBottom: '24px' }}>
-              For verification, visit The Work Number or call{' '}
-              <a href="tel:+912241504352" style={{ color: '#0060B6', fontWeight: 600, textDecoration: 'none' }}>
-                +91-2241504352
-              </a>{' '}
-              or{' '}
-              <a href="tel:+912241504354" style={{ color: '#0060B6', fontWeight: 600, textDecoration: 'none' }}>
-                +91-2241504354
-              </a>.
-            </p>
-
             <p style={{ margin: 0, fontSize: '0.98rem', color: '#475569' }}>
               For direct enterprise verification requests, new joiner credentials, or corporate HR inquiries, please contact our Onboarding & HR desk at{' '}
               <a href="mailto:onboarding@clarkindia.com" style={{ color: '#0060B6', fontWeight: 600, textDecoration: 'none' }}>

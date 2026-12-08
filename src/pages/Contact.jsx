@@ -99,13 +99,6 @@ const OFFICES = [
     isPrimary: true
   },
   {
-    city: "San Francisco HQ",
-    badge: "Global Headquarters",
-    address: "181 Fremont St",
-    zip: "San Francisco, CA 94105",
-    phone: "+91-2241504352, +91-2241504354"
-  },
-  {
     city: "Mid-Atlantic Office",
     badge: "Regional Division",
     address: "420 Constitution Ave NE",
