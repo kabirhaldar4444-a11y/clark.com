@@ -3,10 +3,14 @@ import Header from './Header';
 import Footer from './Footer';
 import Breadcrumbs from '../UI/Breadcrumbs';
 import ScrollToTop from '../UI/ScrollToTop';
+import FirstVisitModals from '../UI/FirstVisitModals';
 
 export default function Layout({ children }) {
   return (
     <div className="app-container">
+      {/* First-visit sequential popups (Fraud Alert -> India Subsidiary & MoHUA Partnership) */}
+      <FirstVisitModals />
+
       {/* Scroll controls */}
       <ScrollToTop />
 
