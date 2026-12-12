@@ -27,6 +27,19 @@ const EXECUTIVES = [
   }
 ];
 
+const INDIAN_LEADERSHIP = [
+  {
+    name: "Amit Patel",
+    role: "President",
+    bio: "Provides executive leadership and strategic direction for the Indian division."
+  },
+  {
+    name: "Surya Mishra",
+    role: "Head of Human Resources",
+    bio: "Oversees human resources operations, employee coordination, and HR administration for the Indian division."
+  }
+];
+
 const TIMELINE = [
   {
     year: "1906",
@@ -62,6 +75,64 @@ const TIMELINE = [
 
 export default function OurStory() {
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const renderLeaderCard = (leader, idx, { bgColor, centered = false } = {}) => (
+    <div
+      key={idx}
+      style={{
+        backgroundColor: bgColor,
+        border: '1px solid var(--border-color)',
+        borderTop: '3px solid var(--primary)',
+        borderRadius: '8px',
+        padding: '32px 26px',
+        boxShadow: 'var(--shadow-premium)',
+        transition: 'var(--transition-normal)',
+        display: 'flex',
+        flexDirection: 'column',
+        textAlign: centered ? 'center' : 'left'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = 'var(--primary)';
+        e.currentTarget.style.transform = 'translateY(-4px)';
+        e.currentTarget.style.boxShadow = 'var(--shadow-mercury)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = 'var(--border-color)';
+        e.currentTarget.style.borderTopColor = 'var(--primary)';
+        e.currentTarget.style.transform = 'none';
+        e.currentTarget.style.boxShadow = 'var(--shadow-premium)';
+      }}
+    >
+      <span style={{
+        color: 'var(--primary)',
+        fontWeight: 700,
+        fontSize: '0.85rem',
+        textTransform: 'uppercase',
+        letterSpacing: '0.06em',
+        marginBottom: '10px',
+        display: 'block'
+      }}>
+        {leader.role}
+      </span>
+      <h3 style={{
+        fontSize: '1.35rem',
+        fontWeight: 700,
+        color: 'var(--text-white)',
+        marginBottom: '14px',
+        fontFamily: 'var(--font-heading)'
+      }}>
+        {leader.name}
+      </h3>
+      <p style={{
+        color: 'var(--text-muted)',
+        fontSize: '0.94rem',
+        lineHeight: '1.65',
+        margin: 0
+      }}>
+        {leader.bio}
+      </p>
+    </div>
+  );
 
   return (
     <div>
@@ -190,62 +261,36 @@ export default function OurStory() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
             gap: '30px'
           }}>
-            {EXECUTIVES.map((exec, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderTop: '3px solid var(--primary)',
-                  borderRadius: '8px',
-                  padding: '32px 26px',
-                  boxShadow: 'var(--shadow-premium)',
-                  transition: 'var(--transition-normal)',
-                  display: 'flex',
-                  flexDirection: 'column'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--primary)';
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-mercury)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-color)';
-                  e.currentTarget.style.borderTopColor = 'var(--primary)';
-                  e.currentTarget.style.transform = 'none';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-premium)';
-                }}
-              >
-                <span style={{
-                  color: 'var(--primary)',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  marginBottom: '10px',
-                  display: 'block'
-                }}>
-                  {exec.role}
-                </span>
-                <h3 style={{
-                  fontSize: '1.35rem',
-                  fontWeight: 700,
-                  color: 'var(--text-white)',
-                  marginBottom: '14px',
-                  fontFamily: 'var(--font-heading)'
-                }}>
-                  {exec.name}
-                </h3>
-                <p style={{
-                  color: 'var(--text-muted)',
-                  fontSize: '0.94rem',
-                  lineHeight: '1.65',
-                  margin: 0
-                }}>
-                  {exec.bio}
-                </p>
-              </div>
-            ))}
+            {EXECUTIVES.map((exec, idx) =>
+              renderLeaderCard(exec, idx, { bgColor: 'var(--bg-card)' })
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Indian Division Leadership Section */}
+      <section className="section-padding" style={{ backgroundColor: 'var(--bg-card)', borderTop: '1px solid var(--border-color)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
+            <span className="subtitle-amber">India Operations</span>
+            <h2 style={{ fontSize: '2.5rem', marginBottom: '16px', color: 'var(--text-white)' }}>
+              Indian Division Leadership
+            </h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: '1.6' }}>
+              Meet the leadership team overseeing strategic direction and human resources for Clark Construction&apos;s Indian division.
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '30px',
+            maxWidth: '760px',
+            margin: '0 auto'
+          }}>
+            {INDIAN_LEADERSHIP.map((leader, idx) =>
+              renderLeaderCard(leader, idx, { bgColor: 'var(--bg-deep)', centered: true })
+            )}
           </div>
         </div>
       </section>
